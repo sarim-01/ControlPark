@@ -1,0 +1,211 @@
+{
+  "description": "Fee calculation. entryTs/exitTs are epoch ms. Every implementation must produce exactly these fees.",
+  "tariff": {
+    "id": "01920000-0000-7000-8000-000000000001",
+    "version": 1,
+    "name": "Standard",
+    "currency": "PKR",
+    "lostTicketFeePkr": 100,
+    "rules": {
+      "car": {
+        "graceMinutes": 10,
+        "baseAmountPkr": 50,
+        "baseMinutes": 120,
+        "extraBlockMinutes": 60,
+        "extraBlockAmountPkr": 30,
+        "dailyCapPkr": 300
+      },
+      "motorcycle": {
+        "graceMinutes": 10,
+        "baseAmountPkr": 20,
+        "baseMinutes": null,
+        "extraBlockMinutes": null,
+        "extraBlockAmountPkr": 0,
+        "dailyCapPkr": null
+      },
+      "rickshaw": {
+        "graceMinutes": 0,
+        "baseAmountPkr": 30,
+        "baseMinutes": null,
+        "extraBlockMinutes": null,
+        "extraBlockAmountPkr": 0,
+        "dailyCapPkr": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 0,
+      "durationMinutes": 0,
+      "feePkr": 0,
+      "graceApplied": true
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 600000,
+      "durationMinutes": 10,
+      "feePkr": 0,
+      "graceApplied": true
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 600001,
+      "durationMinutes": 11,
+      "feePkr": 50,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 7200000,
+      "durationMinutes": 120,
+      "feePkr": 50,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 7260000,
+      "durationMinutes": 121,
+      "feePkr": 80,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 10800000,
+      "durationMinutes": 180,
+      "feePkr": 80,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 10860000,
+      "durationMinutes": 181,
+      "feePkr": 110,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 36000000,
+      "durationMinutes": 600,
+      "feePkr": 290,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 42000000,
+      "durationMinutes": 700,
+      "feePkr": 300,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 86400000,
+      "durationMinutes": 1440,
+      "feePkr": 300,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 86460000,
+      "durationMinutes": 1441,
+      "feePkr": 350,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 0,
+      "exitTs": 180000000,
+      "durationMinutes": 3000,
+      "feePkr": 650,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 60000,
+      "exitTs": 0,
+      "durationMinutes": 0,
+      "feePkr": 0,
+      "graceApplied": true
+    },
+    {
+      "vehicleType": "car",
+      "entryTs": 1726740000000,
+      "exitTs": 1726743661000,
+      "durationMinutes": 62,
+      "feePkr": 50,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "motorcycle",
+      "entryTs": 0,
+      "exitTs": 300000,
+      "durationMinutes": 5,
+      "feePkr": 0,
+      "graceApplied": true
+    },
+    {
+      "vehicleType": "motorcycle",
+      "entryTs": 0,
+      "exitTs": 660000,
+      "durationMinutes": 11,
+      "feePkr": 20,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "motorcycle",
+      "entryTs": 0,
+      "exitTs": 86340000,
+      "durationMinutes": 1439,
+      "feePkr": 20,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "motorcycle",
+      "entryTs": 0,
+      "exitTs": 86400000,
+      "durationMinutes": 1440,
+      "feePkr": 20,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "motorcycle",
+      "entryTs": 0,
+      "exitTs": 90000000,
+      "durationMinutes": 1500,
+      "feePkr": 40,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "rickshaw",
+      "entryTs": 0,
+      "exitTs": 0,
+      "durationMinutes": 0,
+      "feePkr": 30,
+      "graceApplied": false
+    },
+    {
+      "vehicleType": "rickshaw",
+      "entryTs": 0,
+      "exitTs": 60000,
+      "durationMinutes": 1,
+      "feePkr": 30,
+      "graceApplied": false
+    }
+  ],
+  "lostTicketCases": [
+    { "vehicleType": "car", "entryTs": 0, "exitTs": 660000, "feePkr": 150 },
+    { "vehicleType": "motorcycle", "entryTs": 0, "exitTs": 60000, "feePkr": 100 }
+  ],
+  "errorCases": [{ "vehicleType": "heavy", "entryTs": 0, "exitTs": 60000, "error": "no rule" }]
+}

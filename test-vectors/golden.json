@@ -1,0 +1,78 @@
+{
+  "description": "Deterministic outputs with the RFC 8032 test key. Do not edit by hand; run packages/shared/scripts/generate-golden.ts.",
+  "secretKeyHex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+  "publicKeyHex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "events": [
+    {
+      "event": {
+        "id": "01920000-0000-7000-8000-000000000100",
+        "v": 1,
+        "orgId": "01920000-0000-7000-8000-00000000000a",
+        "lotId": "01920000-0000-7000-8000-00000000000b",
+        "deviceId": "01920000-0000-7000-8000-00000000000c",
+        "seq": 1,
+        "ts": 1726740000000,
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "9b7632906d2b096b86ee83eaf72084a02a92e0d3636372ac7208cd84f84313ef",
+        "sig": "_63mpyyz0xfRYJFvoPrF3FOcy0C4KLX-eVchXHPzTxmIWpCPhXodGW8mu2_p4yp7VTu_10DBuRSWnX42LlsqCg",
+        "type": "PlateSighted",
+        "payload": {
+          "gateId": "01920000-0000-7000-8000-00000000000d",
+          "cameraId": "entry-1",
+          "direction": "in",
+          "plate": "MNA-1234",
+          "plateRaw": "MNA 1234",
+          "confidence": 962,
+          "vehicleType": "car"
+        }
+      },
+      "canonical": "{\"deviceId\":\"01920000-0000-7000-8000-00000000000c\",\"id\":\"01920000-0000-7000-8000-000000000100\",\"lotId\":\"01920000-0000-7000-8000-00000000000b\",\"orgId\":\"01920000-0000-7000-8000-00000000000a\",\"payload\":{\"cameraId\":\"entry-1\",\"confidence\":962,\"direction\":\"in\",\"gateId\":\"01920000-0000-7000-8000-00000000000d\",\"plate\":\"MNA-1234\",\"plateRaw\":\"MNA 1234\",\"vehicleType\":\"car\"},\"prevHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":1,\"ts\":1726740000000,\"type\":\"PlateSighted\",\"v\":1}",
+      "hash": "9b7632906d2b096b86ee83eaf72084a02a92e0d3636372ac7208cd84f84313ef",
+      "sig": "_63mpyyz0xfRYJFvoPrF3FOcy0C4KLX-eVchXHPzTxmIWpCPhXodGW8mu2_p4yp7VTu_10DBuRSWnX42LlsqCg"
+    },
+    {
+      "event": {
+        "id": "01920000-0000-7000-8000-000000000101",
+        "v": 1,
+        "orgId": "01920000-0000-7000-8000-00000000000a",
+        "lotId": "01920000-0000-7000-8000-00000000000b",
+        "deviceId": "01920000-0000-7000-8000-00000000000c",
+        "seq": 2,
+        "ts": 1726740002500,
+        "prevHash": "9b7632906d2b096b86ee83eaf72084a02a92e0d3636372ac7208cd84f84313ef",
+        "hash": "301d0d8e2e03c15a0267fdb73281e69a5d1260b95857732156e30aeadc4bbc85",
+        "sig": "-6LcNoBrt1Yspmx7v4gthCGckBgzgK-MiL_m8W6h-HOTzs7AKUpJxgj8qTbp7LCLigLsJAVyXu1FmykcghJaDg",
+        "type": "SessionOpened",
+        "payload": {
+          "sessionId": "01920000-0000-7000-8000-000000000010",
+          "gateId": "01920000-0000-7000-8000-00000000000d",
+          "plate": "MNA-1234",
+          "plateSource": "camera",
+          "vehicleType": "car",
+          "tariffId": "01920000-0000-7000-8000-000000000001",
+          "tariffVersion": 1,
+          "staffId": "01920000-0000-7000-8000-00000000000e",
+          "shiftId": "01920000-0000-7000-8000-00000000000f",
+          "sightingEventId": "01920000-0000-7000-8000-000000000100"
+        }
+      },
+      "canonical": "{\"deviceId\":\"01920000-0000-7000-8000-00000000000c\",\"id\":\"01920000-0000-7000-8000-000000000101\",\"lotId\":\"01920000-0000-7000-8000-00000000000b\",\"orgId\":\"01920000-0000-7000-8000-00000000000a\",\"payload\":{\"gateId\":\"01920000-0000-7000-8000-00000000000d\",\"plate\":\"MNA-1234\",\"plateSource\":\"camera\",\"sessionId\":\"01920000-0000-7000-8000-000000000010\",\"shiftId\":\"01920000-0000-7000-8000-00000000000f\",\"sightingEventId\":\"01920000-0000-7000-8000-000000000100\",\"staffId\":\"01920000-0000-7000-8000-00000000000e\",\"tariffId\":\"01920000-0000-7000-8000-000000000001\",\"tariffVersion\":1,\"vehicleType\":\"car\"},\"prevHash\":\"9b7632906d2b096b86ee83eaf72084a02a92e0d3636372ac7208cd84f84313ef\",\"seq\":2,\"ts\":1726740002500,\"type\":\"SessionOpened\",\"v\":1}",
+      "hash": "301d0d8e2e03c15a0267fdb73281e69a5d1260b95857732156e30aeadc4bbc85",
+      "sig": "-6LcNoBrt1Yspmx7v4gthCGckBgzgK-MiL_m8W6h-HOTzs7AKUpJxgj8qTbp7LCLigLsJAVyXu1FmykcghJaDg"
+    }
+  ],
+  "tickets": [
+    {
+      "data": {
+        "lotId": "01920000-0000-7000-8000-00000000000b",
+        "sessionId": "01920000-0000-7000-8000-000000000010",
+        "plate": "MNA-1234",
+        "vehicleType": "car",
+        "entryTs": 1726740002500,
+        "deviceId": "01920000-0000-7000-8000-00000000000c"
+      },
+      "code": "CP1.AZIAAAAAcACAAAAAAAAACw.AZIAAAAAcACAAAAAAAAAEA.MNA-1234.C.m194ex1g.AZIAAAAAcACAAAAAAAAADA.yke2vkeXg3o5t8E_K0ih7L-1AfRfEKRmVqEk-B6ypQ4o3x94cjk3OQcQVuqCy3omeKfjwjvYXc-kmYfKRgwGDg",
+      "serial": "EB51701T"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "description": "Pakistani plate parsing. Every implementation (TypeScript, Python) must produce exactly these results.",
+  "cases": [
+    { "raw": "MNA-1234", "normalized": "MNA-1234", "year": null, "region": null, "corrections": 0 },
+    { "raw": "mna 1234", "normalized": "MNA-1234", "year": null, "region": null, "corrections": 0 },
+    { "raw": "MNA1234", "normalized": "MNA-1234", "year": null, "region": null, "corrections": 0 },
+    {
+      "raw": "LEA 06 1234",
+      "normalized": "LEA-1234",
+      "year": "06",
+      "region": null,
+      "corrections": 0
+    },
+    {
+      "raw": "LEA061234",
+      "normalized": "LEA-1234",
+      "year": "06",
+      "region": null,
+      "corrections": 0
+    },
+    {
+      "raw": "AFR-123 2015",
+      "normalized": "AFR-123",
+      "year": "2015",
+      "region": null,
+      "corrections": 0
+    },
+    {
+      "raw": "SINDH AFR 123",
+      "normalized": "AFR-123",
+      "year": null,
+      "region": "sindh",
+      "corrections": 0
+    },
+    {
+      "raw": "ICT AB 123",
+      "normalized": "AB-123",
+      "year": null,
+      "region": "islamabad",
+      "corrections": 0
+    },
+    {
+      "raw": "B 1234 PESHAWAR",
+      "normalized": "B-1234",
+      "year": null,
+      "region": "kpk",
+      "corrections": 0
+    },
+    {
+      "raw": "PUNJAB MNB-4521",
+      "normalized": "MNB-4521",
+      "year": null,
+      "region": "punjab",
+      "corrections": 0
+    },
+    {
+      "raw": "GOVT OF PUNJAB LHR 5",
+      "normalized": "LHR-5",
+      "year": null,
+      "region": "punjab",
+      "corrections": 0
+    },
+    { "raw": "AB 1", "normalized": "AB-1", "year": null, "region": null, "corrections": 0 },
+    { "raw": "MN8-1234", "normalized": "MNB-1234", "year": null, "region": null, "corrections": 1 },
+    { "raw": "LEA-I234", "normalized": "LEA-1234", "year": null, "region": null, "corrections": 1 },
+    { "raw": "LE0-1234", "normalized": "LEO-1234", "year": null, "region": null, "corrections": 1 },
+    { "raw": "LEA-12S4", "normalized": "LEA-1254", "year": null, "region": null, "corrections": 1 },
+    { "raw": "LEA-۱۲۳۴", "normalized": "LEA-1234", "year": null, "region": null, "corrections": 0 },
+    {
+      "raw": "MNA\n06\n1234",
+      "normalized": "MNA-1234",
+      "year": "06",
+      "region": null,
+      "corrections": 0
+    },
+    { "raw": "OF 2319", "normalized": "OF-2319", "year": null, "region": null, "corrections": 0 },
+    { "raw": "KPK-7", "normalized": "KPK-7", "year": null, "region": null, "corrections": 0 },
+    {
+      "raw": "AJK ABC 123",
+      "normalized": "ABC-123",
+      "year": null,
+      "region": "ajk",
+      "corrections": 0
+    },
+    {
+      "raw": "PUNJAB OF 12",
+      "normalized": "OF-12",
+      "year": null,
+      "region": "punjab",
+      "corrections": 0
+    },
+    { "raw": "1234", "normalized": null },
+    { "raw": "", "normalized": null },
+    { "raw": "PUNJAB", "normalized": null },
+    { "raw": "ABCDE12345", "normalized": null },
+    { "raw": "LEA-12345-678", "normalized": null },
+    { "raw": "-- ??", "normalized": null }
+  ]
+}

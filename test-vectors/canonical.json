@@ -1,0 +1,22 @@
+{
+  "description": "Canonical JSON serialization used for hashing. Keys sorted, no whitespace, integers only.",
+  "cases": [
+    {
+      "value": { "b": 1, "a": [true, null, "x"] },
+      "canonical": "{\"a\":[true,null,\"x\"],\"b\":1}"
+    },
+    {
+      "value": { "z": { "y": 2, "x": 1 }, "a": "" },
+      "canonical": "{\"a\":\"\",\"z\":{\"x\":1,\"y\":2}}"
+    },
+    {
+      "value": { "plate": "MNA-1234", "note": "ملتان \"quote\" \n" },
+      "canonical": "{\"note\":\"ملتان \\\"quote\\\" \\n\",\"plate\":\"MNA-1234\"}"
+    },
+    { "value": [], "canonical": "[]" },
+    { "value": {}, "canonical": "{}" },
+    { "value": -42, "canonical": "-42" },
+    { "value": 9007199254740991, "canonical": "9007199254740991" }
+  ],
+  "rejected": [1.5, 9007199254740992]
+}
