@@ -1,0 +1,37 @@
+{
+  "name": "@controlpark/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ControlPark server. MODE=site is the authoritative edge system for one parking lot; MODE=cloud arrives in Phase 5.",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "site:verify-events": "node src/cli/verify-events.ts",
+    "site:rebuild-projections": "node src/cli/rebuild-projections.ts",
+    "site:demo": "node src/cli/demo.ts",
+    "site:seed-demo": "node src/cli/seed-demo.ts",
+    "site:sight": "node src/cli/sight.ts",
+    "cloud": "node src/main.ts",
+    "cloud:migrate": "node src/cli/cloud-migrate.ts",
+    "cloud:reconcile": "node src/cli/cloud-reconcile.ts",
+    "cloud:register": "node src/cli/cloud-register.ts"
+  },
+  "dependencies": {
+    "@controlpark/shared": "workspace:*",
+    "@fastify/static": "^10.1.4",
+    "@fastify/websocket": "^11.2.0",
+    "better-sqlite3": "^12.6.0",
+    "fastify": "^5.7.1",
+    "pg": "^8.23.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/pg": "^8.23.1"
+  }
+}
