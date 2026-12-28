@@ -1,0 +1,48 @@
+[project]
+name = "controlpark-anpr"
+version = "0.0.1"
+description = "ControlPark ANPR — Phase 0 feasibility environment. Benchmarks only; not the production pipeline."
+readme = "README.md"
+license = "LicenseRef-Proprietary"
+requires-python = ">=3.13,<3.14"
+# Phase 0 benchmark candidates are pinned exactly so every benchmark run is attributable to a
+# known version; transitive dependencies are pinned by uv.lock. Licences are recorded per package
+dependencies = [
+    # Candidate: FastALPR (plate detection via open-image-models + OCR via fast-plate-ocr).
+    "fast-alpr[onnx]==0.4.0",
+    "fast-plate-ocr==1.1.0",
+    "open-image-models==0.6.0",
+    # Inference backends: ONNX Runtime CPU EP, and the OpenVINO runtime (reads the same .onnx files).
+    "onnxruntime==1.30.0",
+    "openvino==2026.4.0",
+    "opencv-python-headless==5.0.0.93",
+    # Hardware facts (physical cores, RAM) recorded with every benchmark.
+    "psutil==7.2.2",
+    # Validates evaluation manifests against schema/evaluation-manifest.v1.schema.json.
+    "jsonschema==4.26.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    # Builds a tiny in-memory model so backend smoke tests never download real weights.
+    "onnx==1.23.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv]
+# The uv cache and the project may sit on different drives (hardlinks impossible); copy explicitly.
+link-mode = "copy"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: uses real loopback sockets, wall-clock time or downloaded model weights/datasets (local only, no network or hardware)",
+]

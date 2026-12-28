@@ -1,0 +1,152 @@
+{
+  "schema": "controlpark.model-registry/1",
+  "note": "Weights are downloaded by tools/fetch_models.py into anpr/models/ (git-ignored) and verified against sha256. Licences: docs/phase0/LICENSE_REGISTER.md. allowed_use=internal-evaluation models must never be deployed to a site box.",
+  "models": [
+    {
+      "id": "yolox-nano-coco",
+      "stage": "vehicle",
+      "family": "yolox",
+      "file": "yolox_nano.onnx",
+      "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx",
+      "sha256": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+      "input_size": [
+        416,
+        416
+      ],
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0 (official Megvii release of an Apache-2.0 repository)",
+      "allowed_use": "production-candidate"
+    },
+    {
+      "id": "yolox-tiny-coco",
+      "stage": "vehicle",
+      "family": "yolox",
+      "file": "yolox_tiny.onnx",
+      "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx",
+      "sha256": "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7",
+      "input_size": [
+        416,
+        416
+      ],
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0 (official Megvii release of an Apache-2.0 repository)",
+      "allowed_use": "production-candidate"
+    },
+    {
+      "id": "yolox-s-coco",
+      "stage": "vehicle",
+      "family": "yolox",
+      "file": "yolox_s.onnx",
+      "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx",
+      "sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+      "input_size": [
+        640,
+        640
+      ],
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0 (official Megvii release of an Apache-2.0 repository)",
+      "allowed_use": "production-candidate"
+    },
+    {
+      "id": "rf-detr-nano-384-coco",
+      "stage": "vehicle",
+      "family": "rf-detr",
+      "file": "rf-detr-nano-384-coco.onnx",
+      "url": "https://github.com/ankandrew/open-image-models/releases/download/assets/rf-detr-nano-384-coco.onnx",
+      "sha256": "fdcdd1c566ed4ab4d3700ca1ce6f03edadfec2a0655432e40e4c2734623feaec",
+      "input_size": [
+        384,
+        384
+      ],
+      "code_licence": "MIT (open-image-models export/pre/post-processing)",
+      "weights_licence": "Apache-2.0 (RF-DETR-N per roboflow/rf-detr model table); ONNX export by open-image-models author (MIT 'from my end')",
+      "allowed_use": "production-candidate"
+    },
+    {
+      "id": "yolo-v9-t-384-plate",
+      "stage": "plate",
+      "family": "yolo-v9-end2end",
+      "file": "yolo-v9-t-384-license-plates-end2end.onnx",
+      "url": "https://github.com/ankandrew/open-image-models/releases/download/assets/yolo-v9-t-384-license-plates-end2end.onnx",
+      "sha256": "888397b96d761c89db40bc9c305838e8652660f5e282c2cadebbe8d2951a77a8",
+      "input_size": [
+        384,
+        384
+      ],
+      "code_licence": "MIT",
+      "weights_licence": "UNRESOLVED: trained with a GPL-3.0 fork of WongKinYiu/yolov9 (LICENSE_REGISTER §1.3)",
+      "allowed_use": "internal-evaluation"
+    },
+    {
+      "id": "yolo-v9-s-608-plate",
+      "stage": "plate",
+      "family": "yolo-v9-end2end",
+      "file": "yolo-v9-s-608-license-plates-end2end.onnx",
+      "url": "https://github.com/ankandrew/open-image-models/releases/download/assets/yolo-v9-s-608-license-plates-end2end.onnx",
+      "sha256": "2b878b38d9aa07b6ddc3ea75c4ffcb39869bc5c218e0a14002f60ab2f7b0be9a",
+      "input_size": [
+        608,
+        608
+      ],
+      "code_licence": "MIT",
+      "weights_licence": "UNRESOLVED: trained with a GPL-3.0 fork of WongKinYiu/yolov9 (LICENSE_REGISTER §1.3)",
+      "allowed_use": "internal-evaluation"
+    },
+    {
+      "id": "cct-xs-v2-global-ocr",
+      "stage": "ocr",
+      "family": "fast-plate-ocr",
+      "file": "cct_xs_v2_global.onnx",
+      "url": "https://github.com/ankandrew/cnn-ocr-lp/releases/download/arg-plates/cct_xs_v2_global.onnx",
+      "config_file": "cct_xs_v2_global_plate_config.yaml",
+      "config_url": "https://github.com/ankandrew/cnn-ocr-lp/releases/download/arg-plates/cct_xs_v2_global_plate_config.yaml",
+      "sha256": "8031afb5fdc6b4d80462c9d542f1284ebd2cfddf5dbacd62609848d7e2855f44",
+      "config_sha256": "0335c74a305173bb6f393efed0fde03cadeaa0b649ed8e19f431016d8232d0a6",
+      "code_licence": "MIT",
+      "weights_licence": "MIT per author statement in issues (not in LICENSE file); training data undisclosed (LICENSE_REGISTER §1.2)",
+      "allowed_use": "internal-evaluation"
+    },
+    {
+      "id": "cct-s-v2-global-ocr",
+      "stage": "ocr",
+      "family": "fast-plate-ocr",
+      "file": "cct_s_v2_global.onnx",
+      "url": "https://github.com/ankandrew/cnn-ocr-lp/releases/download/arg-plates/cct_s_v2_global.onnx",
+      "config_file": "cct_s_v2_global_plate_config.yaml",
+      "config_url": "https://github.com/ankandrew/cnn-ocr-lp/releases/download/arg-plates/cct_s_v2_global_plate_config.yaml",
+      "sha256": "384bbbd2cea3ef54761d3df70822ef3a349ee1a112aeafddbe0e3ba06bc6e47b",
+      "config_sha256": "0335c74a305173bb6f393efed0fde03cadeaa0b649ed8e19f431016d8232d0a6",
+      "code_licence": "MIT",
+      "weights_licence": "MIT per author statement in issues (not in LICENSE file); training data undisclosed (LICENSE_REGISTER §1.2)",
+      "allowed_use": "internal-evaluation"
+    },
+    {
+      "id": "pp-ocrv5-en-rec-mobile",
+      "stage": "ocr",
+      "family": "pp-ocr-rec",
+      "file": "en_PP-OCRv5_rec_mobile.onnx",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.9.2/onnx/PP-OCRv5/rec/en_PP-OCRv5_rec_mobile.onnx",
+      "sha256": "c3461add59bb4323ecba96a492ab75e06dda42467c9e3d0c18db5d1d21924be8",
+      "code_licence": "Apache-2.0 (RapidOCR)",
+      "weights_licence": "Apache-2.0 (PaddleOCR; RapidOCR ONNX conversion under the same terms)",
+      "allowed_use": "production-candidate",
+      "environment": "anpr/envs/ppocr"
+    },
+    {
+      "id": "rtdetr-v2-r18-plate-oiv7",
+      "stage": "plate",
+      "family": "rt-detr-v2",
+      "file": "plate_rtdetr_v2_r18_oiv7.onnx",
+      "url": "https://huggingface.co/Topurrra/rtdetr-license-plate-detection-onnx/resolve/main/plate_rtdetr.onnx",
+      "sha256": "50f9bf9d7eaa97ade59063ba608107203d0575a84c0fb27e0ebf3bab6f594366",
+      "input_size": [
+        640,
+        640
+      ],
+      "code_licence": "Apache-2.0 (RT-DETRv2, lyuwenyu/RT-DETR; transformers export)",
+      "weights_licence": "Apache-2.0 (model card); base model PekingU/rtdetr_v2_r18vd Apache-2.0; fine-tuned on Open Images V7 'Vehicle registration plate' (images CC-BY-2.0, annotations CC-BY-4.0 per the card)",
+      "allowed_use": "production-candidate",
+      "notes": "Trained on Open Images plate boxes, so results on D10 (an Open Images validation subset) are in-domain and not a fair comparison; D1 (Pakistani) is the out-of-domain test."
+    }
+  ]
+}
