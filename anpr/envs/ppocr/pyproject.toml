@@ -1,0 +1,25 @@
+[project]
+name = "controlpark-anpr-ppocr"
+version = "0.0.1"
+description = "Isolated Phase 0 environment for the PP-OCR candidate (RapidOCR ONNX route)."
+readme = "README.md"
+license = "LicenseRef-Proprietary"
+requires-python = ">=3.13,<3.14"
+# Kept separate from anpr/ because rapidocr requires `opencv-python`, which overwrites the `cv2`
+# module of FastALPR's `opencv-python-headless` when both are installed. onnxruntime is pinned to
+# the same version as anpr/ so latency comparisons use the same runtime.
+dependencies = [
+    "rapidocr==3.9.2",
+    "onnxruntime==1.30.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1"]
+
+[tool.uv]
+package = false
+link-mode = "copy"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
