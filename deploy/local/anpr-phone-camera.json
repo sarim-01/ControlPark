@@ -1,0 +1,39 @@
+{
+  "_comment": [
+    "ANPR worker reading the phone camera. The only difference from an IP camera is the three",
+    "'camera' fields: source_type 'push' makes the laptop listen instead of dial, because a phone's",
+    "address moves with its DHCP lease and many Wi-Fi networks isolate clients from one another.",
+    "Everything after the camera block is identical to an RTSP deployment — which is the point.",
+    "",
+    "Bind to 0.0.0.0, not 127.0.0.1: a receiver on loopback is invisible to the phone, and it is the",
+    "commonest reason a connection is refused.",
+    "",
+    "events_path is what the site server tails (CP_ANPR_OUTBOX)."
+  ],
+  "camera": {
+    "source_id": "phone-entry-1",
+    "source_type": "push",
+    "uri": "push://0.0.0.0:8081",
+    "sample_fps": 5,
+    "read_timeout_s": 10.0
+  },
+  "gate_id": "01920000-0000-7000-8000-0000000000e1",
+  "direction": "in",
+  "models": {
+    "vehicle": "yolox-tiny-coco",
+    "plate": "yolo-v9-t-384-plate",
+    "ocr": "cct-s-v2-global-ocr"
+  },
+  "allow_internal_evaluation_models": true,
+  "backend": "openvino",
+  "threads": 4,
+  "plate_search": "full-frame",
+  "thresholds": { "vehicle": 0.3, "plate": 0.25, "orphan_plate": 0.5 },
+  "motion": { "enabled": true },
+  "dedupe_window_s": 30,
+  "output": {
+    "events_path": "../../apps/server/.controlpark/anpr-demo.jsonl",
+    "crops_dir": "out/crops"
+  },
+  "health": { "path": "out/health.json", "interval_s": 5, "stall_timeout_s": 60, "http_port": 8791 }
+}
