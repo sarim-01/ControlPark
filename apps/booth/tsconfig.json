@@ -1,0 +1,42 @@
+/* Booth TypeScript configuration.
+ *
+ * This app deliberately does NOT extend ../../tsconfig.base.json: that base targets Node with
+ * `module: NodeNext`, while the Angular compiler needs `module: preserve` plus its own template
+ * checking. The strictness that matters is repeated here, so the booth is held to the same standard
+ * as the server — strict, no unchecked index access, exact optional properties.
+ *
+ * `allowImportingTsExtensions` exists because @controlpark/shared is consumed as TypeScript source
+ * (it has no build step) and its internal imports carry explicit `.ts` extensions.
+ */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.spec.json" }]
+}

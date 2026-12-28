@@ -1,0 +1,18 @@
+{
+  "/auth": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/site": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/health": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/anpr": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/entry": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/exit": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/sessions": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/payments": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/plates": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/tickets": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/shifts": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/tariff": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/staff": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/devices": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/events": { "target": "http://127.0.0.1:8080", "secure": false },
+  "/live": { "target": "ws://127.0.0.1:8080", "secure": false, "ws": true }
+}

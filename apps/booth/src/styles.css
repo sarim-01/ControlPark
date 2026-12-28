@@ -1,0 +1,138 @@
+/*
+ * ControlPark booth — operational terminal styling.
+ *
+ * Design brief, in order of priority: an attendant must read this from a metre away, at night,
+ * while a driver waits. So: a dark, flat, high-contrast surface (a white screen in a glass booth at
+ * 2 a.m. is a mirror), plate readings in a monospace face because a plate is characters not prose,
+ * controls no smaller than a fingertip, and colour used only where it carries meaning — money,
+ * status, danger. No gradients, no glow, no decorative motion. Nothing here is designed to be
+ * screenshotted; it is designed to be used a few hundred times a day.
+ *
+ * Layer order matters: PrimeNG's component styles sit between Tailwind's base and its utilities, so
+ * a utility class always wins over a component default without anyone reaching for `!important`.
+ */
+@layer tailwind-base, primeng, tailwind-utilities;
+
+@import 'tailwindcss/theme.css' layer(tailwind-base);
+@import 'tailwindcss/preflight.css' layer(tailwind-base);
+@import 'tailwindcss/utilities.css' layer(tailwind-utilities);
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  /* Plates, amounts and ticket serials: a face where 0/O and 1/I cannot be confused. */
+  --font-plate: 'Consolas', 'SF Mono', 'Roboto Mono', ui-monospace, monospace;
+
+  --color-ink-950: #0b0e13;
+  --color-ink-900: #11151d;
+  --color-ink-850: #161b25;
+  --color-ink-800: #1d2330;
+  --color-ink-700: #2a3342;
+  --color-ink-600: #3b4658;
+  --color-ink-400: #7c899e;
+  --color-ink-200: #b9c3d3;
+  --color-ink-50: #eef2f8;
+
+  --color-brand-500: #2f6fed;
+  --color-brand-600: #1e5ad4;
+  --color-brand-700: #1848ab;
+
+  --color-good-600: #17804a;
+  --color-good-500: #1f9d55;
+  --color-good-400: #35c07a;
+  --color-warn-500: #c8860d;
+  --color-warn-400: #eaa521;
+  --color-bad-600: #a32e2e;
+  --color-bad-500: #c23b3b;
+  --color-bad-400: #e05656;
+}
+
+:root {
+  color-scheme: dark;
+  --booth-header: 4.5rem;
+  --booth-nav: 4.75rem;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--color-ink-950);
+  color: var(--color-ink-50);
+  font-family: var(--font-sans);
+  /* A kiosk is a fixed surface: the page never scrolls, the panels inside it do. */
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A booth is operated by finger and by keyboard. Focus must be unmistakable for both. */
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* An attendant taps the same button hundreds of times a day; the blue flash is noise. */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer tailwind-utilities {
+  .plate-text {
+    font-family: var(--font-plate);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  /* The one true surface: a flat panel with a hairline edge. No shadow, no gradient. */
+  .panel {
+    background: var(--color-ink-900);
+    border: 1px solid var(--color-ink-700);
+    border-radius: 0.5rem;
+  }
+
+  .panel-raised {
+    background: var(--color-ink-850);
+    border: 1px solid var(--color-ink-700);
+    border-radius: 0.5rem;
+  }
+
+  /* Minimum comfortable target for a gloved finger on a touch monitor. */
+  .touch-target {
+    min-height: 3rem;
+    min-width: 3rem;
+  }
+
+  .scroll-pane {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+}
+
+/* PrimeNG surfaces, pulled onto the booth's palette rather than fighting them per component. */
+.p-dialog {
+  background: var(--color-ink-900);
+  border: 1px solid var(--color-ink-700);
+  color: var(--color-ink-50);
+}
+
+.p-dialog .p-dialog-header,
+.p-dialog .p-dialog-content,
+.p-dialog .p-dialog-footer {
+  background: transparent;
+  color: var(--color-ink-50);
+}
+
+.p-dialog-mask {
+  background: rgb(0 0 0 / 0.65);
+}
+
+/* Reduced motion is respected everywhere; there is no animation here worth insisting on. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

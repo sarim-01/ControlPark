@@ -1,0 +1,45 @@
+{
+  "name": "@controlpark/booth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ControlPark attendant terminal. A client of the site server: it shows state and sends commands, it never owns them.",
+  "scripts": {
+    "ng": "ng",
+    "dev": "ng serve",
+    "start": "ng serve",
+    "build": "ng build",
+    "typecheck": "ng build --configuration development --output-path dist/typecheck",
+    "test": "ng test",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "@angular/common": "^22.1.0",
+    "@angular/compiler": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@angular/forms": "^22.1.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/router": "^22.1.0",
+    "@controlpark/shared": "workspace:*",
+    "@jsverse/transloco": "^8.4.0",
+    "@primeuix/themes": "^3.0.1",
+    "primeng": "^22.1.1",
+    "qrcode-generator": "^2.0.4",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.1.8",
+    "@angular/cli": "^22.1.8",
+    "@angular/compiler-cli": "^22.1.0",
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/qrcode-generator": "^1.0.6",
+    "jsdom": "^28.0.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.2",
+    "vitest": "^4.0.8"
+  }
+}
