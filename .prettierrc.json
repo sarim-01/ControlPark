@@ -1,0 +1,12 @@
+{
+  "printWidth": 100,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "semi": true,
+  "overrides": [
+    {
+      "files": "apps/booth/**/*.html",
+      "options": { "parser": "angular" }
+    }
+  ]
+}

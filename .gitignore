@@ -1,0 +1,71 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# env & secrets
+.env
+.env.*
+!.env.example
+# the local PostgreSQL credential lives here and must never be committed
+apps/server/.env
+*.key
+*.pem
+secrets/
+
+# runtime data
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+logs/
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# ml artifacts (large files are downloaded, not committed)
+# downloaded weights/configs stay local; only the registry (URLs, sha256, licences) is tracked
+anpr/models/*
+!anpr/models/registry.json
+# datasets hold personal data (plates) — only the README is tracked
+anpr/datasets/*
+!anpr/datasets/README.md
+anpr/reports/*.json
+anpr/reports/*.log
+# site server: local database, device keys and local benchmark output
+apps/server/reports/
+.controlpark/
+ml/runs/
+
+# editors / os
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# angular build cache
+.angular/
+
+# booth: browser-test artefacts and local benchmark output
+apps/booth/test-results/
+apps/booth/playwright-report/
+apps/booth/reports/
+
+# flutter camera simulator
+apps/camera_simulator/build/
+apps/camera_simulator/.dart_tool/
+apps/camera_simulator/android/.gradle/
+apps/camera_simulator/android/local.properties
+apps/camera_simulator/.flutter-plugins-dependencies
