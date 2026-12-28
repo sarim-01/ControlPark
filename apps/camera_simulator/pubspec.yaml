@@ -1,0 +1,31 @@
+name: camera_simulator
+description: >
+  ControlPark camera simulator. Turns an Android phone into a gate camera: it captures frames and
+  posts them to the laptop's ANPR receiver. It is only a camera — it reads no plates, holds no keys
+  and knows nothing about parking.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Camera preview and frame capture. Pinned below 0.12, which requires Dart 3.10; the Flutter
+  # toolchain installed here is 3.35.7 (Dart 3.9.2).
+  camera: ^0.11.0
+  # Posting frames to the laptop receiver.
+  http: ^1.6.0
+  # Remembering the laptop address between runs, so a demo is not retyping an IP.
+  shared_preferences: ^2.5.5
+  # YUV -> JPEG on the phone. The receiver wants JPEG so the laptop does not decode raw planes.
+  image: ^4.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
