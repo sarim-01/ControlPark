@@ -1,0 +1,26 @@
+{
+  "name": "@controlpark/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Domain core shared by every ControlPark component: events, signing, hash chain, tariffs, plates, tickets.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./plate": "./src/plate.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "uuid": "^14.0.2",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.1"
+  }
+}
