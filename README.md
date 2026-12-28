@@ -4,6 +4,13 @@ Camera-first parking control for malls, plazas and commercial lots in Pakistan. 
 
 > **Status: prototype.** Built in September 2026 as a solo project. It has been exercised with recorded video and a phone camera, not in a live parking lot.
 
+## Timeline
+
+| | |
+|---|---|
+| Built | September 2026, as a solo prototype |
+| This repository | Created on 28 December 2026, when the finished code was published. The commit history here starts on that date and does not show the original build period. |
+
 ## How it works
 
 ```
